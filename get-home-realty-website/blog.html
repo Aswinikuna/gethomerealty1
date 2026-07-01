@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources &amp; Blog | Get Home Realty</title>
+<meta name="description" content="Buying and selling guides, first-time buyer tips, pre-construction guidance, market updates and investment insights for Hyderabad, Visakhapatnam and Canada from Get Home Realty.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="blog.html">
+<div data-gh-header></div>
+
+<section class="hero hero--compact hero--page">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=80')"></div>
+  <div class="wrap hero-inner">
+    <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span>Resources</nav>
+    <h1 class="h1">Resources &amp; insights</h1>
+    <p class="lead">Practical guides and market updates to help you buy, sell and invest with confidence across Canada, Hyderabad and Visakhapatnam.</p>
+  </div>
+</section>
+
+<section class="section"><div class="wrap">
+  <div class="chips" id="blogChips"></div>
+  <div class="grid cols-3" id="blogGrid" style="margin-top:1.6rem"></div>
+  <p id="blogEmpty" class="muted" style="display:none;text-align:center;padding:2rem 0">No articles in this category yet &mdash; check back soon.</p>
+</div></section>
+
+<section class="section section--tight"><div class="wrap"><div class="cta-band">
+  <h2 class="h2">Have a question we haven&rsquo;t covered?</h2>
+  <p>Our advisors are happy to talk through your specific situation.</p>
+  <div class="btns"><a class="btn btn--light" href="contact.html">Ask an Advisor</a></div>
+</div></div></section>
+
+<div data-gh-footer></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+window.GHR_PAGE_INIT=function(){
+  const cats=['All','Buying Guide','Selling Guide','First-Time Buyer Tips','Pre-Construction Guide','Market Updates','Hyderabad Property Updates','Visakhapatnam Property Updates','Investment Tips'];
+  const imgs=['1560518883-ce09059eeffa','1600596542815-ffad4c1539a9','1554995207-c18c203602cb','1545324418-cc1a3fa10c00','1460925895917-afdab827c52f','1582268611958-ebfd161ef9cf','1512917774080-9991f1c4c750','1556761175-5973dc0f32e7'];
+  const posts=[
+    ['Buying Guide','A first home buyer&rsquo;s roadmap','The milestones every buyer should plan for, from budgeting to keys in hand.','8 min read'],
+    ['Selling Guide','How to price your home to sell','Why the right asking price drives more interest &mdash; and a better final number.','6 min read'],
+    ['First-Time Buyer Tips','5 mistakes first-time buyers make','Avoid the common traps that cost new buyers time, money and peace of mind.','5 min read'],
+    ['Pre-Construction Guide','Understanding deposit structures','How milestone-linked payments work and what to check before you book.','7 min read'],
+    ['Market Updates','Mid-year market snapshot','Where prices, demand and inventory are heading across our regions.','4 min read'],
+    ['Hyderabad Property Updates','Hyderabad growth corridors to watch','The localities drawing buyers and investors this year, and why.','6 min read'],
+    ['Visakhapatnam Property Updates','Visakhapatnam&rsquo;s coastal demand','Sea-view inventory and infrastructure shaping the Vizag market.','5 min read'],
+    ['Investment Tips','Rental yield vs. appreciation','How to balance cash flow and long-term growth in your next investment.','7 min read'],
+  ];
+  const chips=document.getElementById('blogChips'), grid=document.getElementById('blogGrid'), empty=document.getElementById('blogEmpty');
+  chips.innerHTML=cats.map((c,i)=>`<button class="chip${i===0?' is-active':''}" data-cat="${c}">${c}</button>`).join('');
+  function render(cat){
+    const list=posts.filter(p=>cat==='All'||p[0]===cat);
+    grid.innerHTML=list.map((p,i)=>`
+      <article class="post anim-up">
+        <div class="cover" style="background-image:url('https://images.unsplash.com/photo-${imgs[posts.indexOf(p)%imgs.length]}?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="post-body">
+          <div class="tag">${p[0]}</div>
+          <h3>${p[1]}</h3>
+          <p>${p[2]}</p>
+          <div class="meta">${p[3]} &middot; Get Home Realty</div>
+        </div>
+      </article>`).join('');
+    empty.style.display=list.length?'none':'block';
+    window.dispatchEvent(new Event('scroll'));
+  }
+  chips.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('is-active'));
+    b.classList.add('is-active'); render(b.dataset.cat);
+  });
+  render('All');
+};
+</script>
+</body>
+</html>
